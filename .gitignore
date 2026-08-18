@@ -1,0 +1,41 @@
+# Dependencias
+node_modules/
+cloud/node_modules/
+
+# Compilados del instalador (pesan cientos de MB)
+dist/
+build/
+out/
+
+# Datos locales y del servicio en la nube
+cloud/data/
+*.db
+*.db-journal
+*.sqlite
+
+# Credenciales — NUNCA subir
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Iconos generados (se recrean con: npm run icons)
+assets/icon.png
+assets/icon.ico
+
+# Registros y temporales
+*.log
+npm-debug.log*
+.tmp/
+_test_organize/
+
+# Sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editores
+.vscode/
+.idea/
+*.swp

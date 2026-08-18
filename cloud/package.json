@@ -1,0 +1,21 @@
+{
+  "name": "asistente-cloud",
+  "version": "0.1.0",
+  "description": "Vigilante 24/7 de correo y calendario para Mi Asistente",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node test/run.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "World Joint Connection",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "express": "^4.21.0",
+    "googleapis": "^144.0.0"
+  }
+}

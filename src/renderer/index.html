@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Mi Asistente</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="sidebar">
+    <div class="brand">Mi Asistente</div>
+    <div class="nav-item active" data-panel="asistente">Asistente</div>
+    <div class="nav-item" data-panel="midia">Mi Día</div>
+    <div class="nav-item" data-panel="resumen">Resumen</div>
+    <div class="nav-item" data-panel="proyectos">Proyectos</div>
+    <div class="nav-item" data-panel="documentos">Documentos</div>
+    <div class="nav-item" data-panel="organizar">Organizar</div>
+    <div class="nav-item" data-panel="links">Links</div>
+    <div class="nav-item" data-panel="credenciales">Credenciales</div>
+    <div class="nav-item" data-panel="pendientes">Pendientes</div>
+    <div class="nav-item" data-panel="actividad">Actividad</div>
+    <div class="nav-item" data-panel="configuracion">Configuración</div>
+  </div>
+
+  <div class="main">
+    <section id="panel-asistente" class="panel active">
+      <div class="chat-container">
+        <div class="chat-header">
+          <h1>Mi Asistente</h1>
+          <span class="provider-badge" id="provider-badge"></span>
+        </div>
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-suggestions" id="chat-suggestions"></div>
+        <div class="chat-input-row">
+          <input type="text" id="chat-input" placeholder="Escríbeme algo... (ej: ¿qué tengo pendiente?)" autocomplete="off" />
+          <button class="primary" id="chat-send">Enviar</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-midia" class="panel">
+      <div class="toolbar">
+        <h1>Mi Día</h1>
+        <div>
+          <span class="provider-badge" id="cloud-badge"></span>
+          <button class="primary" id="btn-cloud-sync">Sincronizar</button>
+        </div>
+      </div>
+      <div id="midia-content"></div>
+    </section>
+
+    <section id="panel-resumen" class="panel">
+      <h1>Resumen</h1>
+      <div class="grid" id="summary-grid"></div>
+      <div class="empty-state">Aún no hay datos de correo/calendario ni monitoreo de descargas — llegarán en fases posteriores.</div>
+    </section>
+
+    <section id="panel-proyectos" class="panel">
+      <div class="toolbar">
+        <h1>Proyectos</h1>
+        <div>
+          <button class="primary" id="btn-scan-projects">Buscar proyectos en mi PC</button>
+          <button class="primary" id="btn-new-project">+ Nuevo proyecto</button>
+        </div>
+      </div>
+      <div id="scan-results"></div>
+      <div id="projects-table"></div>
+    </section>
+
+    <section id="panel-documentos" class="panel">
+      <h1>Documentos</h1>
+      <div id="documents-table"></div>
+    </section>
+
+    <section id="panel-organizar" class="panel">
+      <div class="toolbar">
+        <h1>Organizar carpeta</h1>
+        <button class="primary" id="btn-choose-folder">Elegir carpeta a analizar</button>
+      </div>
+      <div id="organize-summary"></div>
+      <div id="organize-table"></div>
+      <div id="organize-actions"></div>
+    </section>
+
+    <section id="panel-links" class="panel">
+      <div class="toolbar">
+        <h1>Links importantes</h1>
+        <button class="primary" id="btn-new-link">+ Nuevo link</button>
+      </div>
+      <div class="filters">
+        <input type="search" id="links-search" placeholder="Buscar link..." />
+        <select id="links-filter-category"><option value="">Todas las categorías</option></select>
+      </div>
+      <div id="links-list"></div>
+    </section>
+
+    <div id="cred-modal" class="modal-backdrop">
+      <div class="modal">
+        <h2 id="cred-modal-title">Nueva credencial</h2>
+        <input type="hidden" id="cred-id" />
+        <label>Servicio *</label>
+        <input type="text" id="cred-service" placeholder="Ej: Supabase, Vercel, GitHub" />
+        <label>Usuario</label>
+        <input type="text" id="cred-username" />
+        <label>Contraseña / API key</label>
+        <input type="password" id="cred-secret" placeholder="Se cifrará con Windows DPAPI" />
+        <p class="hint" id="cred-secret-hint"></p>
+        <label>Proyecto</label>
+        <select id="cred-project"><option value="">(sin proyecto)</option></select>
+        <label>URL</label>
+        <input type="text" id="cred-url" />
+        <label>Notas</label>
+        <input type="text" id="cred-notes" />
+        <div class="modal-actions">
+          <button class="secondary" id="cred-cancel">Cancelar</button>
+          <button class="primary" id="cred-save">Guardar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="link-modal" class="modal-backdrop">
+      <div class="modal">
+        <h2 id="link-modal-title">Nuevo link</h2>
+        <input type="hidden" id="link-id" />
+        <label>Nombre *</label>
+        <input type="text" id="link-name" placeholder="Ej: Supabase Parqueadero" />
+        <label>URL *</label>
+        <input type="text" id="link-url" placeholder="https://..." />
+        <label>Descripción</label>
+        <input type="text" id="link-description" />
+        <label>Proyecto</label>
+        <select id="link-project"><option value="">(sin proyecto)</option></select>
+        <label>Categoría</label>
+        <input type="text" id="link-category" placeholder="Ej: Base de datos, Hosting, Repositorio" />
+        <label>Usuario relacionado</label>
+        <input type="text" id="link-user" placeholder="Ej: comercial@..." />
+        <div class="modal-actions">
+          <button class="secondary" id="link-cancel">Cancelar</button>
+          <button class="primary" id="link-save">Guardar</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="panel-credenciales" class="panel">
+      <div class="toolbar">
+        <h1>Credenciales</h1>
+        <div id="credentials-toolbar"></div>
+      </div>
+      <div id="credentials-gate"></div>
+      <div id="credentials-table"></div>
+    </section>
+
+    <section id="panel-pendientes" class="panel">
+      <div class="toolbar">
+        <h1>Pendientes</h1>
+        <button class="primary" id="btn-new-task">+ Nuevo pendiente</button>
+      </div>
+      <div id="tasks-table"></div>
+    </section>
+
+    <section id="panel-actividad" class="panel">
+      <h1>Actividad</h1>
+      <div id="activities-table"></div>
+    </section>
+
+    <section id="panel-configuracion" class="panel">
+      <h1>Configuración</h1>
+      <div id="settings-content"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

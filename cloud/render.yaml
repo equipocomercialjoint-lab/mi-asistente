@@ -1,0 +1,41 @@
+# Configuracion para desplegar en Render.
+# En el panel de Render: New > Blueprint, y apunta a este repositorio.
+
+services:
+  - type: web
+    name: mi-asistente-cloud
+    runtime: node
+    rootDir: cloud
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+
+    # El plan gratuito duerme tras 15 min sin trafico, lo que detiene la
+    # vigilancia. Para funcionamiento 24/7 real se necesita 'starter'.
+    plan: free
+
+    envVars:
+      # Estas se generan solas y quedan guardadas en Render.
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      - key: API_KEY
+        generateValue: true
+
+      # Estas las defines tú en el panel (marcadas como secretas).
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REFRESH_TOKEN
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+
+      - key: TIMEZONE
+        value: America/Bogota
+      - key: REMINDER_MINUTES
+        value: 60,15,5
+      - key: POLL_INTERVAL_MS
+        value: "300000"

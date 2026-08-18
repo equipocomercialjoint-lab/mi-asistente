@@ -1,0 +1,63 @@
+{
+  "name": "asistente-personal",
+  "version": "0.1.0",
+  "description": "Asistente Personal Local para Windows - World Joint Connection",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "icons": "node scripts/generateIcon.js && node scripts/generateIco.js",
+    "build": "electron-builder --win --x64",
+    "build:dir": "electron-builder --dir"
+  },
+  "author": "World Joint Connection",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "chokidar": "^3.6.0",
+    "sql.js": "^1.11.0"
+  },
+  "devDependencies": {
+    "electron": "^32.0.0",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "com.worldjoint.asistentepersonal",
+    "productName": "Mi Asistente",
+    "copyright": "Copyright © 2026 World Joint Connection",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "!**/*.map",
+      "!test/**/*",
+      "!scripts/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "MiAsistente-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Mi Asistente",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true
+    }
+  }
+}
